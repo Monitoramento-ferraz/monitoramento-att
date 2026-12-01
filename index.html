@@ -44,7 +44,7 @@ textarea{width:100%;min-height:260px;font-family:ui-monospace,Menlo,Consolas,mon
 <div id="tt"></div><div id="bp"></div>
 <script>
 /* ===== CONFIGURAÇÃO: cole aqui a URL e a chave "anon/publishable" do seu projeto Supabase ===== */
-var CFG={url:"https://owbfihupyrbnzaiztawl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im93YmZpaHVweXJibnphaXp0YXdsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzMxMjEsImV4cCI6MjExMTIwOTEyMX0.gjm1j-Vo1S1AK4XuxZN8GURhkDarCF5IHJmpX6Fqqsk"};
+var CFG={url:"https://heibyfseexbfktibbfli.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlaWJ5ZnNlZXhiZmt0aWJiZmxpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNTE5ODMsImV4cCI6MjExMTcyNzk4M30.7vyhchk_Scf4W6iXRJ2MOy0b3TszZKcR7emDjOOYXO0"};
 /* ================================================================================================ */
 var SA="Sem Arquivo",NG="Não Saiu Da Garagem";
 function mk(a){return a.concat([NG,SA])}
@@ -60,8 +60,8 @@ function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return
 function opt(a,sel){return a.map(function(x){return"<option"+(x==sel?" selected":"")+">"+esc(x)+"</option>"}).join("")}
 function real(a){return a&&a.length>0&&a[0]!=SA&&a[0]!=NG}
 var S=null,ME=null,D={carros:{},occ:[],sin:[],rec:[],mes:[],ops:[]},tab="occ",f={ini:"",fim:"",tipo:""},week=today(),rd=today(),seen={sin:0,rec:0},known={sin:null,rec:null},mon=today().slice(0,7),timer=null,ok=CFG.url.indexOf("http")==0&&CFG.key.indexOf("COLE")<0;
-try{S=JSON.parse(localStorage.getItem("mf-s")||"null")}catch(e){}
-function ssave(){try{localStorage.setItem("mf-s",JSON.stringify(S))}catch(e){}}
+try{S=JSON.parse(localStorage.getItem("mf-s2")||"null")}catch(e){}
+function ssave(){try{localStorage.setItem("mf-s2",JSON.stringify(S))}catch(e){}}
 function toast(m,err){var t=$("tt");t.textContent=m;t.style.background=err?"var(--rd)":"var(--ac)";t.style.display="block";clearTimeout(toast.k);toast.k=setTimeout(function(){t.style.display="none"},err?7000:12000)}
 async function api(path,o){o=o||{};var h={apikey:CFG.key,Authorization:"Bearer "+(S?S.access_token:CFG.key),"Content-Type":"application/json"};if(o.prefer)h.Prefer=o.prefer;
 var r=await fetch(CFG.url+path,{method:o.m||"GET",headers:h,body:o.b?JSON.stringify(o.b):undefined});
@@ -70,7 +70,7 @@ if(!r.ok)throw new Error(await r.text());var t=await r.text();return t?JSON.pars
 async function refresh(){try{var r=await fetch(CFG.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:S.refresh_token})});if(!r.ok)return false;S=await r.json();ssave();return true}catch(e){return false}}
 async function doLogin(e,p){var r=await fetch(CFG.url+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify({email:e,password:p})});
 if(!r.ok){var j={};try{j=await r.json()}catch(x){}throw new Error(j.error_code=="invalid_credentials"?"E-mail ou senha inválidos.":"Falha no login ("+r.status+"): "+(j.msg||j.message||j.error_description||"verifique a chave no CFG"))}S=await r.json();ssave();await boot()}
-function out(){S=null;ME=null;clearInterval(timer);try{localStorage.removeItem("mf-s")}catch(e){}draw()}
+function out(){S=null;ME=null;clearInterval(timer);try{localStorage.removeItem("mf-s2")}catch(e){}draw()}
 async function boot(){try{var p=await api("/rest/v1/perfis?select=*&id=eq."+S.user.id);if(!p.length){toast("Usuário sem perfil cadastrado. Fale com o administrador.",1);out();return}
 ME=p[0];D.ops=(await api("/rest/v1/perfis?select=nome&papel=eq.operador")).map(function(x){return x.nome});tab=tabsFor()[0][0];await loadCore();
 initSeen();draw();loadTab().then(draw).catch(function(){});clearInterval(timer);timer=setInterval(sync,10000)}catch(e){toast(e.message,1);out()}}
