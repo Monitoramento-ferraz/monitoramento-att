@@ -78,7 +78,7 @@ function mx(k){return D[k].reduce(function(m,x){return Math.max(m,x.id)},0)}
 function sk(k){return"mf-ns-"+(k=="sin"?"":"rec-")+S.user.id}
 var NT={sin:[],rec:[]};
 function mxN(k){return NT[k].reduce(function(m,x){return Math.max(m,x.id)},0)}
-async function loadCore(){D.sin=await api("/rest/v1/sinistros?select=*&frota=eq."+FR+"&order=id.desc&limit=500");D.occ=await api("/rest/v1/ocorrencias?select=*&frota=eq."+FR+"&order=id.desc&limit=1000");
+async function loadCore(){D.sin=await api("/rest/v1/sinistros?select=*&frota=eq."+FR+"&order=id.desc&limit=500");D.occ=await api("/rest/v1/ocorrencias?select=*&frota=eq."+FR+"&order=data.desc,inicio.desc,id.desc&limit=1000");
 try{D.rec=await api("/rest/v1/reclamacoes?select=*&frota=eq."+FR+"&order=id.desc&limit=500")}catch(e){D.rec=[]}
 NT.sin=await api("/rest/v1/sinistros?select=id,frota,data,prefixo,tipo,status&order=id.desc&limit=30");
 try{NT.rec=await api("/rest/v1/reclamacoes?select=id,frota,data,prefixo,motivo,status&order=id.desc&limit=30")}catch(e){NT.rec=[]}}
